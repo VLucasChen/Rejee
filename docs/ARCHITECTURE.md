@@ -111,7 +111,7 @@ the model, not something the code verifies, so a practitioner still reads the en
 **Output is checked, not trusted.**
 - A paragraph at the start or end of the summary with no citation is removed, because it is either a restatement of its
   neighbours or a claim that came from nowhere. Only the ends are examined, and focus areas are never trimmed.
-- A response cut off at the token limit is detected and reported as such instead of being saved as if complete.
+- A response cut off at the token limit is detected from the API's stop reason, and its unfinished last paragraph is dropped instead of being shown as a finished point.
 - Repeated sources within a point are collapsed.
 
 **Scoping is layered, and the summariser never queries.** `DashboardController` confirms the client belongs to the signed-in

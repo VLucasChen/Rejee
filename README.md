@@ -170,7 +170,7 @@ flowchart TB
 2. Each entry is sent to Claude as its own document with citations switched on. The API returns the model's text together with
    the document and character span behind each statement.
 3. Citation spans are mapped back to journal entries and stored with the summary. Paragraphs at either end of the summary
-   that carry no citation are removed, and a response cut off at the token limit is reported instead of saved as complete.
+   that carry no citation are removed, and when a response is cut off at the token limit, its unfinished last paragraph is dropped.
 4. In the browser, a cited point opens onto the original entry with the cited words marked.
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the data model, the summary pipeline, billing and the security model.
