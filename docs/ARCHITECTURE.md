@@ -105,12 +105,14 @@ prompt also forbids diagnosis, inference about people or places the entries do n
 it treats instructions inside an entry as material to summarise rather than commands.
 
 **Safety content is asked to go first.** If an entry mentions wanting to die, self-harm or not feeling safe, the prompt instructs the
-model to lead the summary with it and name it as a focus area in the client's own terms, with no assessment. This is an instruction to
-the model, not something the code verifies, so a practitioner still reads the entries.
+model to lead the summary with it, as a paragraph starting with a `SAFETY:` marker, and to name it as a focus area in the client's own
+terms, with no assessment. Spotting it is the model's job and the code does not check that it did, so a practitioner still reads the
+entries. Once marked, the code keeps that paragraph first and never trims it.
 
 **Output is checked, not trusted.**
 - A paragraph at the start or end of the summary with no citation is removed, because it is either a restatement of its
-  neighbours or a claim that came from nowhere. Only the ends are examined, and focus areas are never trimmed.
+  neighbours or a claim that came from nowhere. Only the ends are examined, and focus areas and the `SAFETY:`
+  paragraph are never trimmed. An evaluation run found this rule deleting the safety paragraph, which the model often leaves uncited.
 - A response cut off at the token limit is detected from the API's stop reason, and its unfinished last paragraph is dropped instead of being shown as a finished point.
 - Repeated sources within a point are collapsed.
 

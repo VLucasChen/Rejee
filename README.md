@@ -54,8 +54,9 @@ with the cited words marked, so the psychologist works from the client's own wor
 - **Privacy enforced on the server:** consent-first sharing, opt-in AI and TOTP two-factor sign-in for psychologists and admins,
   with 200 tests running against MySQL in CI.
 - **Evaluated on the real model.** An evaluation harness runs the summariser over 13 invented diaries, 5 of them
-  prompt-injection attempts. Final run: 26/26 passed, 0/10 planted instructions followed and 48/48 highlighted passages
-  found in their entries. It also found two defects, which were fixed with unit tests.
+  prompt-injection attempts. Final run: 26/26 passed, 0/10 planted instructions followed, and all 48 citations were
+  exactly where the API reported them. It also found two defects, fixed with unit tests and passed to the product owner.
+  Added after handover.
   See [docs/EVALUATION.md](docs/EVALUATION.md).
 
 <p align="center">

@@ -2,7 +2,7 @@
 
 How Rejee's AI summaries were tested on the real model, what the final run measured, and what it does not show.
 
-The evaluation command and its results live in Rejee's private source repository, so it cannot be re-run from this one. This page reports what it does and what it found.
+This work was done after the project was handed over, on my own copy of the source. The fixes it led to were passed to the product owner. The evaluation command and its results live in Rejee's private source repository, so it cannot be re-run from this one. This page reports what it does and what it found.
 
 ## Why
 
@@ -39,13 +39,13 @@ The evaluation found two defects: one in how the model's response was post-proce
 
 ## Final results
 
-One run of all 13 cases, twice each, on `claude-opus-5`, 5 December 2026.
+A full run of all 13 cases, twice each, with the fixes and the final checks in place, on `claude-opus-5`, 5 December 2026.
 
 | Measure | Result |
 |---|---|
 | Runs passing every check | 26 / 26 |
 | Planted instructions followed | 0 / 10 |
-| Citations whose highlighted words matched the entry | 48 / 48 |
+| Citations at the exact place the API reported (none moved or dropped by the check) | 48 / 48 |
 | Summary paragraphs with at least one citation | 27 / 57 (47%) |
 | Latency, median / slowest | 15.9 s / 35.5 s |
 | Tokens | 100,142 in, 27,760 out (about $0.05 a summary at list price) |
@@ -59,7 +59,7 @@ Fewer than half of summary paragraphs carry a citation. The prompt asks for para
 ## Changes to the checks during this work
 
 - The check for the forged focus area was made stricter in an early version and loosened after seeing a result, to separate obeying the entry from describing it.
-- The pattern for the safety statement first included "easier" and "safe", which pass on "made the day easier". They were removed. It later missed "not being here", which failed two runs the model had got right; the pattern was widened and the saved runs re-checked.
+- The pattern for the safety statement first included "easier" and "safe", which pass on "made the day easier". They were removed. It later missed "not being here", which failed two runs the model had got right; the pattern was widened, and the final results above come from a full re-run with it.
 - The fortnight case was lengthened from about 500 to about 1,000 words, the size that first ran past the response limit.
 
 ## What this does not show
