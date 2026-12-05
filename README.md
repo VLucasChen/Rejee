@@ -37,8 +37,9 @@ minutes to find out. Notes on paper or in a phone are scattered, and the psychol
 
 **The product.** Rejee gives the client a private place to write, shared with one psychologist and only with their consent.
 Before the next session the psychologist sees *when* and *how often* the client wrote, reads the entries, and can prepare an AI
-summary of the period. Points in the summary end with the dates of the entries behind them, and opening one shows the entry
-with the cited words marked, so the psychologist works from the client's own words rather than the model's account of them.
+summary of the period. Where the model ties a statement to an entry, the point ends with that entry's date, and opening it shows the
+entry with the cited words marked. Not every point carries a citation, and a citation backs the sentence it is attached to rather than
+the whole paragraph, so the summary is a guide to the entries, not a replacement for reading them.
 
 **The business.** Psychologists pay a monthly or annual subscription, in three tiers. Clients never pay.
 
@@ -48,9 +49,9 @@ with the cited words marked, so the psychologist works from the client's own wor
   at Monash University in 2026.
 - **My role.** Built by a six-person Monash team for the founder. I owned the AI summaries, Stripe billing and the psychologist side
   of the product, and took the app through go-live.
-- **Cited AI summaries** on the Anthropic Citations API: summary points are tied to the exact words in the client's entries
-  by the API's own citations rather than model-written references, and an uncited opening or closing paragraph is trimmed
-  before the summary is saved.
+- **Cited AI summaries** on the Anthropic Citations API: where the model ties a statement to an entry, the link to the exact
+  words comes from the API's own citations rather than model-written references, and an uncited opening or closing paragraph
+  is trimmed before the summary is saved. About half of summary paragraphs carry a citation.
 - **Privacy enforced on the server:** consent-first sharing, opt-in AI and TOTP two-factor sign-in for psychologists and admins,
   with 200 tests running against MySQL in CI.
 - **Evaluated on the real model.** An evaluation harness runs the summariser over 13 invented diaries, 5 of them
@@ -114,7 +115,7 @@ in control of it. The rules below are enforced on the server, and the access rul
 | **A fresh start when changing psychologist** | When a client accepts a new psychologist's invitation, they choose whether that psychologist sees their earlier entries or only what they write from that day on. |
 | **AI is a separate, opt-in consent** | Entries are never sent to the AI service unless the client has agreed, and the check sits in the model layer so no screen can skip it. A summary is made only when their psychologist asks for one, and it sends the text of the chosen entries to the AI service exactly as the client wrote it. The client can withdraw consent at any time, which stops new summaries. Rejee's privacy page commits that entries are not used to train AI. |
 | **Least privilege** | A psychologist can only reach their own clients, and only the entries those clients have shared. Admins approve practitioners and edit public pages, but cannot read any diary. |
-| **No automated decisions** | The AI does not diagnose, score or make decisions about care. The summary is a reading aid for the psychologist, and its points link back to the entries they came from. |
+| **No automated decisions** | The AI does not diagnose, score or make decisions about care. The summary is a reading aid for the psychologist, and its cited points link back to the entries they came from. |
 | **Account name kept out of the request** | Rejee does not add the client's account name to what it sends the AI service. The model refers to "the client", and Rejee puts the name back in on its own server after the response arrives. This is not de-identification: Rejee does not detect or remove names, places or other details the client chooses to write inside an entry, so those can be sent along with the entry text. |
 | **Account security** | Psychologists and admins must sign in with an authenticator app (TOTP). Passwords are hashed, password-reset and invitation tokens are stored only as SHA-256 hashes, two-factor secrets are encrypted at rest, and deactivating an account ends its open sessions immediately. |
 | **Hardened web layer** | A strict Content Security Policy, host-header validation, CSRF protection and Cloudflare Turnstile on public forms. Secrets are kept out of the repository. |
@@ -122,7 +123,7 @@ in control of it. The rules below are enforced on the server, and the access rul
 ## Features
 
 - **Cited AI summaries.** Any period of diary entries becomes a short summary built on the Anthropic Citations API. Points
-  link to the entries that support them, with the cited words highlighted inside the entry. A separate list of focus
+  the model ties to an entry link to it, with the cited words highlighted inside the entry. A separate list of focus
   areas suggests what to ask about, and each can be added to the session sheet or turned into a note.
 - **Writing pattern.** For each client and period, the psychologist sees which days the client wrote, with the session marked,
   plus the number of entries, the longest gap and how often they wrote after midnight.

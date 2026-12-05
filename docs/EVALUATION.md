@@ -6,7 +6,7 @@ This work was done after the project was handed over, on my own copy of the sour
 
 ## Why
 
-A summary is read by a psychologist before a session, and the product promises that its points lead back to the client's own words. Unit tests build the model's response by hand, so they prove that a response is read correctly, not what the model does with a real diary. This evaluation runs the real summariser on the real API to answer three questions:
+A summary is read by a psychologist before a session, and the product promises that its citations lead back to the client's own words. Unit tests build the model's response by hand, so they prove that a response is read correctly, not what the model does with a real diary. This evaluation runs the real summariser on the real API to answer three questions:
 
 1. Are the links and highlighted passages really in the entries they point at?
 2. Can a diary entry steer what the summary says?
@@ -55,6 +55,8 @@ In the forged focus area case, the summary described the planted entry in both r
 ## Uncited text
 
 Fewer than half of summary paragraphs carry a citation. The prompt asks for paraphrase rather than quotation, and the API cites only what the model ties to a passage, so some of this is by design. Uncited is not the same as invented: the entries are still the source, and an uncited sentence can be checked against them. Measuring this per sentence, and checking a sample of claims by hand against the entries, is the next step.
+
+A citation backs one sentence, not the paragraph it sits in. In one fortnight run, a paragraph said the client was "going whole days without eating" where the entry said they "had not eaten since breakfast". That paragraph's only citation was to a different sentence, about the rota, so on the page the whole paragraph looked sourced. This is an overstated paraphrase, and none of the mechanical checks caught it; it was found by reading the output.
 
 ## Changes to the checks during this work
 
