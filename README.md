@@ -13,7 +13,8 @@
   <a href="https://rejee.com.au"><b>Live site</b></a> ·
   <a href="https://vlucaschen.github.io/Rejee/video/rejee-demo.mp4"><b>Demo video (98 s)</b></a> ·
   <a href="#privacy-by-design"><b>Privacy</b></a> ·
-  <a href="docs/ARCHITECTURE.md"><b>Architecture</b></a>
+  <a href="docs/ARCHITECTURE.md"><b>Architecture</b></a> ·
+  <a href="docs/EVALUATION.md"><b>Evaluation</b></a>
 </p>
 
 <p align="center">
@@ -51,7 +52,11 @@ with the cited words marked, so the psychologist works from the client's own wor
   by the API's own citations rather than model-written references, and an uncited opening or closing paragraph is trimmed
   before the summary is saved.
 - **Privacy enforced on the server:** consent-first sharing, opt-in AI and TOTP two-factor sign-in for psychologists and admins,
-  with 187 tests running against MySQL in CI.
+  with 200 tests running against MySQL in CI.
+- **Evaluated on the real model.** An evaluation harness runs the summariser over 13 invented diaries, 5 of them
+  prompt-injection attempts. Final run: 26/26 passed, 0/10 planted instructions followed and 48/48 highlighted passages
+  found in their entries. It also found two defects, which were fixed with unit tests.
+  See [docs/EVALUATION.md](docs/EVALUATION.md).
 
 <p align="center">
   <a href="https://vlucaschen.github.io/Rejee/video/rejee-demo.mp4"><img src="images/demo-summary.gif" width="85%" alt="Preparing for a session: the client's writing pattern, then the AI summary with its points citing their entries"></a><br>
@@ -66,7 +71,8 @@ with the cited words marked, so the psychologist works from the client's own wor
 Rejee was built by a team of six for its founder. The parts I owned end to end:
 
 - **AI summaries with citations.** The summary pipeline on the Claude Citations API, the prompt, the checks on what comes back,
-  and the views that open a point onto its source entry. See [Summary pipeline](docs/ARCHITECTURE.md#summary-pipeline).
+  and the views that open a point onto its source entry, plus an evaluation harness that tests them on the real model.
+  See [Summary pipeline](docs/ARCHITECTURE.md#summary-pipeline) and [Evaluation](docs/EVALUATION.md).
 - **Stripe billing.** Checkout, the customer portal, signature-verified webhooks, plan gating, and reconciliation for when the
   app and Stripe disagree.
 - **The psychologist side.** The caseload, each client's writing pattern and session record, the session sheet and notes.
@@ -181,7 +187,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the data model, the summary
   produces references that look right and are sometimes invented. Sending each entry as a separate cited document makes the
   mapping mechanical.
 - **Tests run on MySQL, not SQLite.** The schema uses MySQL-only features, so CI starts a MySQL 8 service container. The suite
-  has 187 tests across 31 files, with dedicated tests for the privacy boundaries: client entry isolation, practitioner
+  has 200 tests across 32 files, with dedicated tests for the privacy boundaries: client entry isolation, practitioner
   caseload isolation, the admin boundary, single-use invitations, session revocation and secret storage. Stripe tests run only when a test key
   is present. These tests and their CI run in the private source repository, not in this one; the latest run is shown below.
 - **Billing state is reconciled, not trusted.** The app and Stripe can disagree, for example after returning from the customer
@@ -194,7 +200,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the data model, the summary
 - **A portable seed.** `schema.sql` imports through the MySQL command line or phpMyAdmin, on MySQL 8 and MariaDB.
 
 <p align="center">
-  <img src="images/ci-run.png" width="70%" alt="GitHub Actions log of the latest test run: all steps passed, 187 tests and 438 assertions OK, 7 skipped">
+  <img src="images/ci-run.png" width="70%" alt="GitHub Actions log of the latest test run: all steps passed, 200 tests and 467 assertions OK, 7 skipped">
   <br><sub>Latest CI run of the private source repository, as shown on GitHub Actions. The 7 skipped tests need a Stripe test key.</sub>
 </p>
 

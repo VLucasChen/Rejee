@@ -178,7 +178,7 @@ Diary entries are the most sensitive data in the system, so the controls are lay
 ## Testing
 
 PHPUnit runs against MySQL 8, not SQLite, because the schema uses MySQL-only features. GitHub Actions starts a MySQL service
-container and runs the whole suite on every push: 187 tests across 31 files. The suite and its CI live in the private source
+container and runs the whole suite on every push: 200 tests across 32 files. The suite and its CI live in the private source
 repository, so they cannot be re-run from this documentation repository.
 
 The tests worth naming are the ones that guard a boundary rather than a feature:
