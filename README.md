@@ -90,6 +90,9 @@ The rest of the team built the client diary, invitations and consent, the admin 
   <img src="images/ai-summary.png" width="85%" alt="AI summary of a client's fortnight, its points citing the dates of their source entries, with focus areas below">
 </p>
 <p align="center">
+  <img src="images/citation-highlight.png" width="85%" alt="A summary point opened onto its source entry, with the cited words highlighted in the client's original text">
+</p>
+<p align="center">
   <img src="images/writing-pattern.png" width="42%" alt="Psychologist view of one client: sessions and writing pattern across a period">
   <img src="images/client-diary.png" width="42%" alt="The client's diary as a timeline of entries">
 </p>
